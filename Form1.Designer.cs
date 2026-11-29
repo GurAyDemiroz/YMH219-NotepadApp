@@ -49,6 +49,7 @@ partial class Form1
         btnDisaAktar = new Button();
         statusStrip1 = new StatusStrip();
         lblDurum = new ToolStripStatusLabel();
+        saveFileDialog1 = new SaveFileDialog();
         menuStrip1.SuspendLayout();
         statusStrip1.SuspendLayout();
         SuspendLayout();
@@ -89,6 +90,7 @@ partial class Form1
         disaAktarToolStripMenuItem.Name = "disaAktarToolStripMenuItem";
         disaAktarToolStripMenuItem.Size = new Size(230, 22);
         disaAktarToolStripMenuItem.Text = "Seçili Notu TXT Olarak Aktar";
+        disaAktarToolStripMenuItem.Click += disaAktarToolStripMenuItem_Click;
         //
         // toolStripSeparator1
         //
@@ -220,6 +222,7 @@ partial class Form1
         btnDisaAktar.TabIndex = 12;
         btnDisaAktar.Text = "TXT Dışa Aktar";
         btnDisaAktar.UseVisualStyleBackColor = true;
+        btnDisaAktar.Click += btnDisaAktar_Click;
         //
         // statusStrip1
         //
@@ -235,6 +238,12 @@ partial class Form1
         lblDurum.Name = "lblDurum";
         lblDurum.Size = new Size(36, 17);
         lblDurum.Text = "Hazır";
+        //
+        // saveFileDialog1
+        //
+        saveFileDialog1.DefaultExt = "txt";
+        saveFileDialog1.Filter = "Metin dosyası (*.txt)|*.txt";
+        saveFileDialog1.Title = "Notu TXT Olarak Kaydet";
         //
         // Form1
         //
@@ -292,4 +301,5 @@ partial class Form1
     private Button btnDisaAktar;
     private StatusStrip statusStrip1;
     private ToolStripStatusLabel lblDurum;
+    private SaveFileDialog saveFileDialog1;
 }

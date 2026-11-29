@@ -68,6 +68,23 @@ public class NotDefteri
         return true;
     }
 
+    public void TxtOlarakKaydet(Not not, string yol)
+    {
+        using (StreamWriter yazici = new StreamWriter(yol))
+        {
+            yazici.WriteLine(not.Baslik);
+            yazici.WriteLine("Oluşturma: " + not.OlusturmaTarihi.ToString("dd.MM.yyyy HH:mm"));
+            yazici.WriteLine("Düzenleme: " + not.DuzenlemeTarihi.ToString("dd.MM.yyyy HH:mm"));
+            yazici.WriteLine();
+
+            string[] satirlar = not.Icerik.Split('\n');
+            foreach (string satir in satirlar)
+            {
+                yazici.WriteLine(satir);
+            }
+        }
+    }
+
     public string BozukDosyayiYedekle()
     {
         string yedekYolu = dosyaYolu + ".bozuk";

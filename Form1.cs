@@ -175,6 +175,41 @@ public partial class Form1 : Form
         DurumYaz("Not silindi: " + baslik);
     }
 
+    private void btnDisaAktar_Click(object sender, EventArgs e)
+    {
+        if (seciliNot == null)
+        {
+            MessageBox.Show("Dışa aktarmak için listeden bir not seçin.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return;
+        }
+
+        saveFileDialog1.FileName = DosyaAdiYap(seciliNot.Baslik) + ".txt";
+        if (saveFileDialog1.ShowDialog() != DialogResult.OK)
+        {
+            return;
+        }
+
+        try
+        {
+            defter.TxtOlarakKaydet(seciliNot, saveFileDialog1.FileName);
+            DurumYaz("Not dışa aktarıldı: " + saveFileDialog1.FileName);
+        }
+        catch (Exception hata)
+        {
+            MessageBox.Show("Dosya yazılamadı:\n" + hata.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+    }
+
+    string DosyaAdiYap(string baslik)
+    {
+        char[] yasakKarakterler = Path.GetInvalidFileNameChars();
+        for (int i = 0; i < yasakKarakterler.Length; i++)
+        {
+            baslik = baslik.Replace(yasakKarakterler[i], '_');
+        }
+        return baslik;
+    }
+
     private void kaydetToolStripMenuItem_Click(object sender, EventArgs e)
     {
         btnKaydet.PerformClick();
@@ -183,6 +218,11 @@ public partial class Form1 : Form
     private void yenidenYukleToolStripMenuItem_Click(object sender, EventArgs e)
     {
         NotlariYukle();
+    }
+
+    private void disaAktarToolStripMenuItem_Click(object sender, EventArgs e)
+    {
+        btnDisaAktar.PerformClick();
     }
 
     private void cikisToolStripMenuItem_Click(object sender, EventArgs e)
