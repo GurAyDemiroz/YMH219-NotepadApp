@@ -13,4 +13,16 @@ public class NotDefteri
     {
         Notlar.Add(not);
     }
+
+    public void Sil(Not not)
+    {
+        Notlar.Remove(not);
+    }
+
+    public void Guncelle(Not not, string baslik, string icerik)
+    {
+        not.Baslik = baslik;
+        not.Icerik = icerik;
+        not.DuzenlemeTarihi = DateTime.Now;
+    }
 }

@@ -147,6 +147,7 @@ partial class Form1
         btnSil.TabIndex = 5;
         btnSil.Text = "Sil";
         btnSil.UseVisualStyleBackColor = true;
+        btnSil.Click += btnSil_Click;
         //
         // lblBaslik
         //

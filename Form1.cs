@@ -38,6 +38,14 @@ public partial class Form1 : Form
         rtbIcerik.Text = not.Icerik;
     }
 
+    void EditoruTemizle()
+    {
+        seciliNot = null;
+        lstNotlar.ClearSelected();
+        txtBaslik.Clear();
+        rtbIcerik.Clear();
+    }
+
     void DurumYaz(string mesaj)
     {
         lblDurum.Text = mesaj + "   |   Toplam not: " + defter.Notlar.Count;
@@ -62,10 +70,7 @@ public partial class Form1 : Form
 
     private void btnYeni_Click(object sender, EventArgs e)
     {
-        seciliNot = null;
-        lstNotlar.ClearSelected();
-        txtBaslik.Clear();
-        rtbIcerik.Clear();
+        EditoruTemizle();
         txtBaslik.Focus();
         DurumYaz("Yeni not yazılıyor");
     }
@@ -88,5 +93,32 @@ public partial class Form1 : Form
             ListeyiGuncelle();
             DurumYaz("Not eklendi: " + baslik);
         }
+        else
+        {
+            defter.Guncelle(seciliNot, baslik, rtbIcerik.Text);
+            ListeyiGuncelle();
+            DurumYaz("Not güncellendi: " + baslik);
+        }
+    }
+
+    private void btnSil_Click(object sender, EventArgs e)
+    {
+        if (seciliNot == null)
+        {
+            MessageBox.Show("Silmek için listeden bir not seçin.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return;
+        }
+
+        DialogResult cevap = MessageBox.Show("\"" + seciliNot.Baslik + "\" notu silinsin mi?", "Silme Onayı", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+        if (cevap == DialogResult.No)
+        {
+            return;
+        }
+
+        string baslik = seciliNot.Baslik;
+        defter.Sil(seciliNot);
+        EditoruTemizle();
+        ListeyiGuncelle();
+        DurumYaz("Not silindi: " + baslik);
     }
 }
