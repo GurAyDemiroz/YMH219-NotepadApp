@@ -62,7 +62,7 @@ public partial class Form1 : Form
 
     void ListeyiGuncelle()
     {
-        gorunenNotlar = defter.Notlar;
+        gorunenNotlar = defter.Ara(txtAra.Text.Trim());
         lstNotlar.Items.Clear();
         for (int i = 0; i < gorunenNotlar.Count; i++)
         {
@@ -117,6 +117,19 @@ public partial class Form1 : Form
 
         seciliNot = not;
         NotuGoster(not);
+    }
+
+    private void txtAra_TextChanged(object sender, EventArgs e)
+    {
+        ListeyiGuncelle();
+        if (txtAra.Text.Trim() == "")
+        {
+            DurumYaz("Arama temizlendi");
+        }
+        else
+        {
+            DurumYaz("Aramayla eşleşen not: " + gorunenNotlar.Count);
+        }
     }
 
     private void btnYeni_Click(object sender, EventArgs e)

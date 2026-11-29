@@ -32,6 +32,20 @@ public class NotDefteri
         not.DuzenlemeTarihi = DateTime.Now;
     }
 
+    public List<Not> Ara(string kelime)
+    {
+        List<Not> sonuc = new List<Not>();
+        kelime = kelime.ToLower();
+        foreach (Not not in Notlar)
+        {
+            if (not.Baslik.ToLower().Contains(kelime) || not.Icerik.ToLower().Contains(kelime))
+            {
+                sonuc.Add(not);
+            }
+        }
+        return sonuc;
+    }
+
     public void Kaydet()
     {
         JsonSerializerOptions ayarlar = new JsonSerializerOptions();

@@ -119,6 +119,7 @@ partial class Form1
         txtAra.Name = "txtAra";
         txtAra.Size = new Size(216, 23);
         txtAra.TabIndex = 2;
+        txtAra.TextChanged += txtAra_TextChanged;
         //
         // lstNotlar
         //
