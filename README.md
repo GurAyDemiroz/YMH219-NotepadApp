@@ -52,7 +52,7 @@ Notlar programın çalıştığı klasördeki `notlar.json` dosyasına yazılıy
 | Sınıf | Görevi |
 |---|---|
 | `Not` | Tek bir not: `Baslik`, `Icerik`, `OlusturmaTarihi`, `DuzenlemeTarihi` |
-| `NotDefteri` | Notları `List<Not>` içinde tutar. `Ekle`, `Sil`, `Guncelle`, `Ara`, JSON için `Kaydet`/`Yukle`, `TxtOlarakKaydet` |
+| `NotDefteri` | Notları `List<Not>` içinde tutar. `YeniNotEkle`, `NotuSil`, `Guncelle`, `Ara`, JSON için `Kaydet`/`Yukle`, `TxtOlarakKaydet` |
 | `Form1` | Arayüz ve olaylar. Dosya hatalarını yakalayıp kullanıcıya mesajla gösterir. |
 
 ## notlar.json Örneği

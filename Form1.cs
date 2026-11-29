@@ -15,10 +15,10 @@ public partial class Form1 : Form
 
     private void Form1_Load(object sender, EventArgs e)
     {
-        NotlariYukle();
+        KayitliNotlariAc();
     }
 
-    void NotlariYukle()
+    void KayitliNotlariAc()
     {
         try
         {
@@ -162,15 +162,14 @@ public partial class Form1 : Form
         string baslik = txtBaslik.Text.Trim();
         if (baslik == "")
         {
-            MessageBox.Show("Not başlığı boş olamaz.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            MessageBox.Show("Başlık yazmadan not kaydedilemez.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             txtBaslik.Focus();
             return;
         }
 
         if (seciliNot == null)
         {
-            seciliNot = new Not(baslik, rtbIcerik.Text);
-            defter.Ekle(seciliNot);
+            seciliNot = defter.YeniNotEkle(baslik, rtbIcerik.Text);
             DurumYaz("Not eklendi: " + baslik);
         }
         else
@@ -193,18 +192,18 @@ public partial class Form1 : Form
     {
         if (seciliNot == null)
         {
-            MessageBox.Show("Silmek için listeden bir not seçin.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            MessageBox.Show("Silinecek notu önce soldaki listeden seçin.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             return;
         }
 
-        DialogResult cevap = MessageBox.Show("\"" + seciliNot.Baslik + "\" notu silinsin mi?", "Silme Onayı", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+        DialogResult cevap = MessageBox.Show("\"" + seciliNot.Baslik + "\" başlıklı not kalıcı olarak silinecek. Emin misiniz?", "Silme Onayı", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
         if (cevap == DialogResult.No)
         {
             return;
         }
 
         string baslik = seciliNot.Baslik;
-        defter.Sil(seciliNot);
+        defter.NotuSil(seciliNot);
         DosyayaKaydet();
         EditoruTemizle();
         ListeyiGuncelle();
@@ -215,7 +214,7 @@ public partial class Form1 : Form
     {
         if (seciliNot == null)
         {
-            MessageBox.Show("Dışa aktarmak için listeden bir not seçin.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            MessageBox.Show("Dışa aktarılacak notu önce soldaki listeden seçin.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             return;
         }
 
@@ -267,7 +266,7 @@ public partial class Form1 : Form
 
     private void yenidenYukleToolStripMenuItem_Click(object sender, EventArgs e)
     {
-        NotlariYukle();
+        KayitliNotlariAc();
     }
 
     private void disaAktarToolStripMenuItem_Click(object sender, EventArgs e)

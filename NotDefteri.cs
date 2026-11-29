@@ -15,14 +15,16 @@ public class NotDefteri
         this.Notlar = new List<Not>();
     }
 
-    public void Ekle(Not not)
+    public Not YeniNotEkle(string baslik, string icerik)
     {
-        Notlar.Add(not);
+        Not yeniNot = new Not(baslik, icerik);
+        Notlar.Add(yeniNot);
+        return yeniNot;
     }
 
-    public void Sil(Not not)
+    public bool NotuSil(Not silinecek)
     {
-        Notlar.Remove(not);
+        return Notlar.Remove(silinecek);
     }
 
     public void Guncelle(Not not, string baslik, string icerik)
@@ -72,29 +74,30 @@ public class NotDefteri
             json = okuyucu.ReadToEnd();
         }
 
-        List<Not>? okunan = JsonSerializer.Deserialize<List<Not>>(json);
-        if (okunan == null)
+        List<Not>? dosyadakiNotlar = JsonSerializer.Deserialize<List<Not>>(json);
+        if (dosyadakiNotlar != null)
         {
-            throw new JsonException("Dosyada not listesi bulunamadı.");
+            Notlar = dosyadakiNotlar;
+            return true;
         }
-
-        Notlar = okunan;
-        return true;
+        throw new JsonException("notlar.json içinde not listesi yok.");
     }
 
     public void TxtOlarakKaydet(Not not, string yol)
     {
-        using (StreamWriter yazici = new StreamWriter(yol))
-        {
-            yazici.WriteLine(not.Baslik);
-            yazici.WriteLine("Oluşturma: " + not.OlusturmaTarihi.ToString("dd.MM.yyyy HH:mm"));
-            yazici.WriteLine("Düzenleme: " + not.DuzenlemeTarihi.ToString("dd.MM.yyyy HH:mm"));
-            yazici.WriteLine();
+        string tarihBicimi = "dd.MM.yyyy HH:mm";
+        string[] basliklar = { not.Baslik, "Oluşturma: " + not.OlusturmaTarihi.ToString(tarihBicimi), "Düzenleme: " + not.DuzenlemeTarihi.ToString(tarihBicimi), "" };
 
-            string[] satirlar = not.Icerik.Split('\n');
-            foreach (string satir in satirlar)
+        using (StreamWriter dosya = new StreamWriter(yol))
+        {
+            for (int i = 0; i < basliklar.Length; i++)
             {
-                yazici.WriteLine(satir);
+                dosya.WriteLine(basliklar[i]);
+            }
+            string[] icerikSatirlari = not.Icerik.Split('\n');
+            for (int i = 0; i < icerikSatirlari.Length; i++)
+            {
+                dosya.WriteLine(icerikSatirlari[i]);
             }
         }
     }
