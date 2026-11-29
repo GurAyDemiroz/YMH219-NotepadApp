@@ -191,7 +191,7 @@ partial class Form1
         lblTarih.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
         lblTarih.AutoSize = true;
         lblTarih.ForeColor = Color.DimGray;
-        lblTarih.Location = new Point(280, 445);
+        lblTarih.Location = new Point(280, 437);
         lblTarih.Name = "lblTarih";
         lblTarih.Size = new Size(12, 15);
         lblTarih.TabIndex = 10;

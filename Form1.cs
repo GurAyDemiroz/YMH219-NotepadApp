@@ -13,6 +13,7 @@ public partial class Form1 : Form
 
     private void Form1_Load(object sender, EventArgs e)
     {
+        EditoruTemizle();
         ListeyiGuncelle();
         DurumYaz("Hazır");
     }
@@ -36,6 +37,13 @@ public partial class Form1 : Form
     {
         txtBaslik.Text = not.Baslik;
         rtbIcerik.Text = not.Icerik;
+        TarihYaz(not);
+    }
+
+    void TarihYaz(Not not)
+    {
+        lblTarih.Text = "Oluşturma: " + not.OlusturmaTarihi.ToString("dd.MM.yyyy HH:mm") + "\n"
+            + "Düzenleme: " + not.DuzenlemeTarihi.ToString("dd.MM.yyyy HH:mm");
     }
 
     void EditoruTemizle()
@@ -44,6 +52,7 @@ public partial class Form1 : Form
         lstNotlar.ClearSelected();
         txtBaslik.Clear();
         rtbIcerik.Clear();
+        lblTarih.Text = "Yeni not (henüz kaydedilmedi)";
     }
 
     void DurumYaz(string mesaj)
@@ -99,6 +108,7 @@ public partial class Form1 : Form
             ListeyiGuncelle();
             DurumYaz("Not güncellendi: " + baslik);
         }
+        TarihYaz(seciliNot);
     }
 
     private void btnSil_Click(object sender, EventArgs e)
