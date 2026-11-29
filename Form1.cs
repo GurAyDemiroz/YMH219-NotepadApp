@@ -143,6 +143,15 @@ public partial class Form1 : Form
 
     private void btnYeni_Click(object sender, EventArgs e)
     {
+        if (DegisiklikVar())
+        {
+            DialogResult cevap = MessageBox.Show("Kaydedilmemiş değişiklikler var. Kaydetmeden yeni not açılsın mı?", "Uyarı", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+            if (cevap == DialogResult.No)
+            {
+                return;
+            }
+        }
+
         EditoruTemizle();
         txtBaslik.Focus();
         DurumYaz("Yeni not yazılıyor");
@@ -235,6 +244,20 @@ public partial class Form1 : Form
             baslik = baslik.Replace(yasakKarakterler[i], '_');
         }
         return baslik;
+    }
+
+    private void Form1_FormClosing(object sender, FormClosingEventArgs e)
+    {
+        if (!DegisiklikVar())
+        {
+            return;
+        }
+
+        DialogResult cevap = MessageBox.Show("Kaydedilmemiş değişiklikler var. Kaydetmeden çıkılsın mı?", "Çıkış", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+        if (cevap == DialogResult.No)
+        {
+            e.Cancel = true;
+        }
     }
 
     private void kaydetToolStripMenuItem_Click(object sender, EventArgs e)

@@ -270,6 +270,7 @@ partial class Form1
         Name = "Form1";
         StartPosition = FormStartPosition.CenterScreen;
         Text = "Not Defteri";
+        FormClosing += Form1_FormClosing;
         Load += Form1_Load;
         menuStrip1.ResumeLayout(false);
         menuStrip1.PerformLayout();
