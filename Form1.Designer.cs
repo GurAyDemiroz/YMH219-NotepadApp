@@ -75,12 +75,14 @@ partial class Form1
         kaydetToolStripMenuItem.ShortcutKeys = Keys.Control | Keys.S;
         kaydetToolStripMenuItem.Size = new Size(230, 22);
         kaydetToolStripMenuItem.Text = "Kaydet";
+        kaydetToolStripMenuItem.Click += kaydetToolStripMenuItem_Click;
         //
         // yenidenYukleToolStripMenuItem
         //
         yenidenYukleToolStripMenuItem.Name = "yenidenYukleToolStripMenuItem";
         yenidenYukleToolStripMenuItem.Size = new Size(230, 22);
         yenidenYukleToolStripMenuItem.Text = "Dosyadan Yeniden Yükle";
+        yenidenYukleToolStripMenuItem.Click += yenidenYukleToolStripMenuItem_Click;
         //
         // disaAktarToolStripMenuItem
         //
@@ -98,6 +100,7 @@ partial class Form1
         cikisToolStripMenuItem.Name = "cikisToolStripMenuItem";
         cikisToolStripMenuItem.Size = new Size(230, 22);
         cikisToolStripMenuItem.Text = "Çıkış";
+        cikisToolStripMenuItem.Click += cikisToolStripMenuItem_Click;
         //
         // lblAra
         //

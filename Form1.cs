@@ -1,8 +1,10 @@
+using System.Text.Json;
+
 namespace YMH219_NotepadApp;
 
 public partial class Form1 : Form
 {
-    NotDefteri defter = new NotDefteri();
+    NotDefteri defter = new NotDefteri(Path.Combine(Application.StartupPath, "notlar.json"));
     List<Not> gorunenNotlar = new List<Not>();
     Not? seciliNot = null;
 
@@ -13,9 +15,49 @@ public partial class Form1 : Form
 
     private void Form1_Load(object sender, EventArgs e)
     {
+        NotlariYukle();
+    }
+
+    void NotlariYukle()
+    {
+        try
+        {
+            if (defter.Yukle())
+            {
+                DurumYaz(defter.Notlar.Count + " not dosyadan yüklendi");
+            }
+            else
+            {
+                DurumYaz("Kayıt dosyası bulunamadı, boş not defteri açıldı");
+            }
+        }
+        catch (JsonException)
+        {
+            string yedek = defter.BozukDosyayiYedekle();
+            MessageBox.Show("Kayıt dosyası bozuk olduğu için okunamadı.\nBozuk dosyanın bir kopyası alındı:\n" + yedek,
+                "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            DurumYaz("Kayıt dosyası bozuk, okunamadı");
+        }
+        catch (Exception hata)
+        {
+            MessageBox.Show("Kayıt dosyası okunamadı:\n" + hata.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            DurumYaz("Kayıt dosyası okunamadı");
+        }
+
         EditoruTemizle();
         ListeyiGuncelle();
-        DurumYaz("Hazır");
+    }
+
+    void DosyayaKaydet()
+    {
+        try
+        {
+            defter.Kaydet();
+        }
+        catch (Exception hata)
+        {
+            MessageBox.Show("Notlar dosyaya kaydedilemedi:\n" + hata.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
     }
 
     void ListeyiGuncelle()
@@ -96,18 +138,18 @@ public partial class Form1 : Form
 
         if (seciliNot == null)
         {
-            Not yeniNot = new Not(baslik, rtbIcerik.Text);
-            defter.Ekle(yeniNot);
-            seciliNot = yeniNot;
-            ListeyiGuncelle();
+            seciliNot = new Not(baslik, rtbIcerik.Text);
+            defter.Ekle(seciliNot);
             DurumYaz("Not eklendi: " + baslik);
         }
         else
         {
             defter.Guncelle(seciliNot, baslik, rtbIcerik.Text);
-            ListeyiGuncelle();
             DurumYaz("Not güncellendi: " + baslik);
         }
+
+        DosyayaKaydet();
+        ListeyiGuncelle();
         TarihYaz(seciliNot);
     }
 
@@ -127,8 +169,24 @@ public partial class Form1 : Form
 
         string baslik = seciliNot.Baslik;
         defter.Sil(seciliNot);
+        DosyayaKaydet();
         EditoruTemizle();
         ListeyiGuncelle();
         DurumYaz("Not silindi: " + baslik);
+    }
+
+    private void kaydetToolStripMenuItem_Click(object sender, EventArgs e)
+    {
+        btnKaydet.PerformClick();
+    }
+
+    private void yenidenYukleToolStripMenuItem_Click(object sender, EventArgs e)
+    {
+        NotlariYukle();
+    }
+
+    private void cikisToolStripMenuItem_Click(object sender, EventArgs e)
+    {
+        Close();
     }
 }
