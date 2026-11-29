@@ -94,12 +94,9 @@ Kaydedilen `notlar.json` dosyası:
 
 ## Bilinen Sınırlamalar / Geliştirme Notları
 
-- Kaydet'e basmadan listeden başka bir nota geçilirse yapılan değişiklik kaybolur. Çıkarken ve Yeni Not'ta soruluyor ama not değiştirirken sorulmuyor.
-- `notlar.json` programın klasörüne yazılıyor. Program yazma izni olmayan bir klasöre (ör. Program Files) konursa notlar kaydedilemez, bu durumda hata mesajı çıkıyor.
-- İçerik için RichTextBox kullandım ama kalın, renkli gibi biçimlendirmeler kaydedilmiyor; notlar düz metin olarak saklanıyor.
-- Kategori ya da etiket desteği yok.
-- Arama küçük harfe çevirerek yapılıyor ve Windows'un dil ayarını kullanıyor; Türkçe ayarda "I" harfi "ı" olarak aranıyor.
-- Windows Forms kullandığı için sadece Windows'ta çalışıyor.
+- Kaydetmeden başka nota geçilirse değişiklik kaybolur.
+- Kalın, renkli yazı gibi biçimlendirmeler kaydedilmiyor.
+- Sadece Windows'ta çalışır.
 
 ## Öğrenci
 
