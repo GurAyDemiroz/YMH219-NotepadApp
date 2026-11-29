@@ -97,6 +97,15 @@ public partial class Form1 : Form
         lblTarih.Text = "Yeni not (henüz kaydedilmedi)";
     }
 
+    bool DegisiklikVar()
+    {
+        if (seciliNot == null)
+        {
+            return txtBaslik.Text.Trim() != "" || rtbIcerik.Text.Trim() != "";
+        }
+        return txtBaslik.Text.Trim() != seciliNot.Baslik || rtbIcerik.Text != seciliNot.Icerik;
+    }
+
     void DurumYaz(string mesaj)
     {
         lblDurum.Text = mesaj + "   |   Toplam not: " + defter.Notlar.Count;
@@ -157,6 +166,11 @@ public partial class Form1 : Form
         }
         else
         {
+            if (!DegisiklikVar())
+            {
+                DurumYaz("Değişiklik yok, not zaten kayıtlı");
+                return;
+            }
             defter.Guncelle(seciliNot, baslik, rtbIcerik.Text);
             DurumYaz("Not güncellendi: " + baslik);
         }
