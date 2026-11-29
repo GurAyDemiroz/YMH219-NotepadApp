@@ -57,6 +57,7 @@ partial class Form1
         // menuStrip1
         //
         menuStrip1.Items.AddRange(new ToolStripItem[] { dosyaToolStripMenuItem });
+        menuStrip1.BackColor = Color.FromArgb(239, 228, 205);
         menuStrip1.Location = new Point(0, 0);
         menuStrip1.Name = "menuStrip1";
         menuStrip1.Size = new Size(820, 24);
@@ -107,6 +108,8 @@ partial class Form1
         // lblAra
         //
         lblAra.AutoSize = true;
+        lblAra.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 162);
+        lblAra.ForeColor = Color.FromArgb(93, 64, 55);
         lblAra.Location = new Point(12, 36);
         lblAra.Name = "lblAra";
         lblAra.Size = new Size(28, 15);
@@ -124,7 +127,9 @@ partial class Form1
         // lstNotlar
         //
         lstNotlar.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
-        lstNotlar.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 162);
+        lstNotlar.BackColor = Color.FromArgb(255, 251, 240);
+        lstNotlar.Font = new Font("Georgia", 10F, FontStyle.Regular, GraphicsUnit.Point, 162);
+        lstNotlar.ForeColor = Color.FromArgb(93, 64, 55);
         lstNotlar.FormattingEnabled = true;
         lstNotlar.ItemHeight = 17;
         lstNotlar.Location = new Point(12, 64);
@@ -136,28 +141,42 @@ partial class Form1
         // btnYeni
         //
         btnYeni.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+        btnYeni.BackColor = Color.FromArgb(52, 101, 164);
+        btnYeni.FlatAppearance.BorderSize = 0;
+        btnYeni.FlatStyle = FlatStyle.Flat;
+        btnYeni.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 162);
+        btnYeni.ForeColor = Color.White;
+        btnYeni.Cursor = Cursors.Hand;
         btnYeni.Location = new Point(12, 436);
         btnYeni.Name = "btnYeni";
         btnYeni.Size = new Size(120, 32);
         btnYeni.TabIndex = 4;
         btnYeni.Text = "Yeni Not";
-        btnYeni.UseVisualStyleBackColor = true;
+        btnYeni.UseVisualStyleBackColor = false;
         btnYeni.Click += btnYeni_Click;
         //
         // btnSil
         //
         btnSil.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+        btnSil.BackColor = Color.FromArgb(192, 57, 43);
+        btnSil.FlatAppearance.BorderSize = 0;
+        btnSil.FlatStyle = FlatStyle.Flat;
+        btnSil.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 162);
+        btnSil.ForeColor = Color.White;
+        btnSil.Cursor = Cursors.Hand;
         btnSil.Location = new Point(142, 436);
         btnSil.Name = "btnSil";
         btnSil.Size = new Size(120, 32);
         btnSil.TabIndex = 5;
         btnSil.Text = "Sil";
-        btnSil.UseVisualStyleBackColor = true;
+        btnSil.UseVisualStyleBackColor = false;
         btnSil.Click += btnSil_Click;
         //
         // lblBaslik
         //
         lblBaslik.AutoSize = true;
+        lblBaslik.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 162);
+        lblBaslik.ForeColor = Color.FromArgb(93, 64, 55);
         lblBaslik.Location = new Point(280, 36);
         lblBaslik.Name = "lblBaslik";
         lblBaslik.Size = new Size(41, 15);
@@ -167,7 +186,8 @@ partial class Form1
         // txtBaslik
         //
         txtBaslik.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-        txtBaslik.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 162);
+        txtBaslik.Font = new Font("Georgia", 12F, FontStyle.Bold, GraphicsUnit.Point, 162);
+        txtBaslik.ForeColor = Color.FromArgb(93, 64, 55);
         txtBaslik.Location = new Point(280, 56);
         txtBaslik.Name = "txtBaslik";
         txtBaslik.Size = new Size(528, 27);
@@ -176,6 +196,8 @@ partial class Form1
         // lblIcerik
         //
         lblIcerik.AutoSize = true;
+        lblIcerik.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 162);
+        lblIcerik.ForeColor = Color.FromArgb(93, 64, 55);
         lblIcerik.Location = new Point(280, 90);
         lblIcerik.Name = "lblIcerik";
         lblIcerik.Size = new Size(43, 15);
@@ -185,7 +207,8 @@ partial class Form1
         // rtbIcerik
         //
         rtbIcerik.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-        rtbIcerik.Font = new Font("Segoe UI", 10.5F, FontStyle.Regular, GraphicsUnit.Point, 162);
+        rtbIcerik.BackColor = Color.FromArgb(255, 249, 196);
+        rtbIcerik.Font = new Font("Segoe UI", 11F, FontStyle.Regular, GraphicsUnit.Point, 162);
         rtbIcerik.Location = new Point(280, 110);
         rtbIcerik.Name = "rtbIcerik";
         rtbIcerik.Size = new Size(528, 315);
@@ -196,7 +219,7 @@ partial class Form1
         //
         lblTarih.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
         lblTarih.AutoSize = true;
-        lblTarih.ForeColor = Color.DimGray;
+        lblTarih.ForeColor = Color.FromArgb(141, 110, 99);
         lblTarih.Location = new Point(280, 437);
         lblTarih.Name = "lblTarih";
         lblTarih.Size = new Size(12, 15);
@@ -206,28 +229,41 @@ partial class Form1
         // btnKaydet
         //
         btnKaydet.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+        btnKaydet.BackColor = Color.FromArgb(46, 125, 50);
+        btnKaydet.FlatAppearance.BorderSize = 0;
+        btnKaydet.FlatStyle = FlatStyle.Flat;
+        btnKaydet.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 162);
+        btnKaydet.ForeColor = Color.White;
+        btnKaydet.Cursor = Cursors.Hand;
         btnKaydet.Location = new Point(568, 436);
         btnKaydet.Name = "btnKaydet";
         btnKaydet.Size = new Size(115, 32);
         btnKaydet.TabIndex = 11;
         btnKaydet.Text = "Kaydet";
-        btnKaydet.UseVisualStyleBackColor = true;
+        btnKaydet.UseVisualStyleBackColor = false;
         btnKaydet.Click += btnKaydet_Click;
         //
         // btnDisaAktar
         //
         btnDisaAktar.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+        btnDisaAktar.BackColor = Color.FromArgb(121, 85, 72);
+        btnDisaAktar.FlatAppearance.BorderSize = 0;
+        btnDisaAktar.FlatStyle = FlatStyle.Flat;
+        btnDisaAktar.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 162);
+        btnDisaAktar.ForeColor = Color.White;
+        btnDisaAktar.Cursor = Cursors.Hand;
         btnDisaAktar.Location = new Point(693, 436);
         btnDisaAktar.Name = "btnDisaAktar";
         btnDisaAktar.Size = new Size(115, 32);
         btnDisaAktar.TabIndex = 12;
         btnDisaAktar.Text = "TXT Dışa Aktar";
-        btnDisaAktar.UseVisualStyleBackColor = true;
+        btnDisaAktar.UseVisualStyleBackColor = false;
         btnDisaAktar.Click += btnDisaAktar_Click;
         //
         // statusStrip1
         //
         statusStrip1.Items.AddRange(new ToolStripItem[] { lblDurum });
+        statusStrip1.BackColor = Color.FromArgb(239, 228, 205);
         statusStrip1.Location = new Point(0, 478);
         statusStrip1.Name = "statusStrip1";
         statusStrip1.Size = new Size(820, 22);
@@ -250,6 +286,7 @@ partial class Form1
         //
         AutoScaleDimensions = new SizeF(7F, 15F);
         AutoScaleMode = AutoScaleMode.Font;
+        BackColor = Color.FromArgb(250, 246, 237);
         ClientSize = new Size(820, 500);
         Controls.Add(statusStrip1);
         Controls.Add(btnDisaAktar);
