@@ -125,6 +125,7 @@ partial class Form1
         lstNotlar.Name = "lstNotlar";
         lstNotlar.Size = new Size(250, 361);
         lstNotlar.TabIndex = 3;
+        lstNotlar.SelectedIndexChanged += lstNotlar_SelectedIndexChanged;
         //
         // btnYeni
         //
@@ -135,6 +136,7 @@ partial class Form1
         btnYeni.TabIndex = 4;
         btnYeni.Text = "Yeni Not";
         btnYeni.UseVisualStyleBackColor = true;
+        btnYeni.Click += btnYeni_Click;
         //
         // btnSil
         //
@@ -203,6 +205,7 @@ partial class Form1
         btnKaydet.TabIndex = 11;
         btnKaydet.Text = "Kaydet";
         btnKaydet.UseVisualStyleBackColor = true;
+        btnKaydet.Click += btnKaydet_Click;
         //
         // btnDisaAktar
         //
@@ -253,6 +256,7 @@ partial class Form1
         Name = "Form1";
         StartPosition = FormStartPosition.CenterScreen;
         Text = "Not Defteri";
+        Load += Form1_Load;
         menuStrip1.ResumeLayout(false);
         menuStrip1.PerformLayout();
         statusStrip1.ResumeLayout(false);
